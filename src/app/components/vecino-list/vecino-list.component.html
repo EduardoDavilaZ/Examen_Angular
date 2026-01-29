@@ -1,0 +1,45 @@
+<div class="container my-4">
+  <h2 class="display-4">Listado de vecinos</h2>
+  <table class="table color1 text-center">
+    <tr class="col">
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Piso</th>
+      <th>Deuda</th>
+      <th>Actualizar</th>
+      <th>Eliminar</th>
+    </tr>
+
+    <tr appDGritar *ngFor="let v of vecinosList">
+      <td>{{v.id}}</td>
+      <td>{{v.nombre}}</td>
+      <td>{{v.piso  | pMayusculas}}</td>
+      <td>{{v.deuda}}</td>
+      <td><button class="btn color2 bg-color3" (click)="cargarDatos(v.id)">📝</button></td>
+      <td><button class="btn color2 bg-color3" (click)="eliminar(v.id)">❌</button></td>
+    </tr>
+  </table>
+</div>
+
+<div class="container my-4">
+  <h2 class="display-4">{{ !modificar ? 'Añadir un vecino' : 'Actualizar vecino' }}</h2>
+
+  <form [formGroup]="vecinosForm" (ngSubmit)="onSubmit()" class="form w-50 mx-auto">
+    <label for="" class="form-label mt-2">Nombre</label>
+    <input type="text" formControlName="nombre" class="form-control">
+
+    <label for="" class="form-label mt-2">Piso</label>
+    <input type="text" formControlName="piso" class="form-control">
+
+    <label for="" class="form-label mt-2">Deuda</label>
+    <input type="number" formControlName="deuda" class="form-control">
+
+    <button type="submit" class="form-control color2 bg-color3 my-4">{{ !modificar ? 'Añadir' : 'Modificar' }}</button>
+
+    <p *ngIf="mensaje != ''" class="error">
+      {{ mensaje }}
+    </p>
+  </form>
+</div>
+
+
