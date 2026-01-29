@@ -39,6 +39,7 @@ export class VecinoListComponent {
         this.modificar = false;
       }
       this.vecinosForm.reset();
+      this.mensaje = '';
       this.vecinosList = this.servVecino.obtenerVecinos();
     } else{
       this.mensaje = 'Corrige los campos.'
@@ -59,5 +60,9 @@ export class VecinoListComponent {
   eliminar(id: number){
     this.servVecino.eliminarVecino(id);
     this.vecinosList = this.servVecino.obtenerVecinos();
+  }
+
+  vecinoMasMoroso(): Vecino | null{
+    return this.vecinosList.reduce((max, t) => t.deuda > max.deuda ? t : max, this.vecinosList[0] ?? null);
   }
 }

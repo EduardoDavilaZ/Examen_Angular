@@ -14,7 +14,7 @@
       <td>{{v.id}}</td>
       <td>{{v.nombre}}</td>
       <td>{{v.piso  | pMayusculas}}</td>
-      <td>{{v.deuda}}</td>
+      <td>{{v.deuda | currency}}</td>
       <td><button class="btn color2 bg-color3" (click)="cargarDatos(v.id)">📝</button></td>
       <td><button class="btn color2 bg-color3" (click)="eliminar(v.id)">❌</button></td>
     </tr>
@@ -40,6 +40,10 @@
       {{ mensaje }}
     </p>
   </form>
+
+  <div class="container">
+    <h2 class="display-6">Vecino más moroso: {{ vecinoMasMoroso()?.nombre }} con deuda de {{ vecinoMasMoroso()?.deuda }}</h2>
+  </div>
 </div>
 
 
